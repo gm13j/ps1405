@@ -2,13 +2,12 @@
 <html lang="fr" manifest="cache.appcache">
 <head>
 <!-- © THE GAMING MASTER (THE GAMING MASTER). All rights reserved. -->
-<head>
 <meta charset="utf-8">
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Cache-Control" content="cache, store, must-revalidate">
+<meta http-equiv="Pragma" content="cache">
 <meta http-equiv="Expires" content="0">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>the gaming master Host — PS4 14.05</title>
+<title>THE GAMING MASTER Host — PS4 14.05</title>
 <meta name="theme-color" content="#070714">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -329,6 +328,7 @@ body{
 <div class="fx" aria-hidden="true">
   <div class="glow glow-a"></div>
   <div class="glow glow-b"></div>
+  <div id="cache"></div>
   <svg class="lightning" viewBox="0 0 1600 900" preserveAspectRatio="none" focusable="false">
     <g class="bolt b1">
       <path class="bolt-halo" d="M 35 -25 L 195 150 L 145 165 L 300 350 L 245 360 L 385 585 L 320 570 L 455 925 M 195 150 L 95 300 L 145 290 L 55 470 M 300 350 L 430 405 L 380 425 L 490 535"/>
@@ -373,7 +373,7 @@ body{
       <a id="btn-log" class="btn ghost" href="results.log" target="_blank">LOG</a>
     </div>
 
-    <div class="footer"><b>insomnia host</b> &mdash; insomnia.foo</div>
+    <div class="footer"><b>THE GAMING MASTER</b> &mdash; THE GAMING MASTER </div>
   </div>
 </div>
 <div id="msg" style="display:none"></div>
@@ -2172,6 +2172,41 @@ document.getElementById("b").onclick=__go;
   });
 })();
 </script>
+
+<script>
+/* Offline cache status (legacy AppCache; available only in supporting browsers). */
+(function () {
+  if (!("applicationCache" in window)) return;
+  var appCache = window.applicationCache;
+  var log = document.getElementById("log");
+  function note(message) {
+    if (!log) return;
+    var row = document.createElement("div");
+    row.textContent = "OFFLINE CACHE  " + message;
+    row.style.cssText = "color:#b9a0d8;font-size:10px;line-height:1.5;word-break:break-word";
+    log.appendChild(row);
+  }
+  appCache.addEventListener("cached", function () {
+    note("READY — this page is available offline.");
+  }, false);
+  appCache.addEventListener("updateready", function () {
+    try { appCache.swapCache(); } catch (e) {}
+    note("UPDATED — cached version is ready.");
+  }, false);
+  appCache.addEventListener("obsolete", function () {
+    note("Manifest is obsolete; reload while online.");
+  }, false);
+  appCache.addEventListener("error", function () {
+    note("CACHE ERROR — check that cache.appcache is served as text/cache-manifest.");
+  }, false);
+  appCache.addEventListener("noupdate", function () {
+    note("UP TO DATE.");
+  }, false);
+  if (appCache.status === appCache.CACHED) note("READY — offline cache is available.");
+  else if (appCache.status === appCache.UNCACHED) note("Waiting for the first online cache download.");
+})();
+</script>
+
 </body>
 </html>
 
