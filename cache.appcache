@@ -1,14 +1,13 @@
 CACHE MANIFEST
-# rev 20261224-offline-integration
+# rev 6
 
 index.html
-rpc_worker.js
 f.ttf
 goldhen.bin
-
+rpc_worker.js
 
 NETWORK:
 *
 
 FALLBACK:
-./ index.html
+index.html index.html
