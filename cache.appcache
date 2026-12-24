@@ -1,16 +1,14 @@
 CACHE MANIFEST
 # rev 20261224-offline-integration
 
-index.html #e22d824e3589589bb079ed529d2ae46f2624730441fba789d3c0aceabf0060f1
-rpc_worker.js #0badb1dd9cfb81bc6f437d09421ce36eb61cabf8b3f5bc8b8590bb631a29252f
-f.ttf #2efdae542f366a838a5750fcfceba685e370e6fa70b5b0f86b3118ff9cf2abac
-goldhen.bin #490516bbc1fae8faffd3c7b923041dba15e6838829d3339592fc71348e773142
+index.html
+rpc_worker.js
+f.ttf
+goldhen.bin
 
-favicon.svg
-apple-touch-icon.png
-results.log
+
 NETWORK:
 *
 
 FALLBACK:
-index.html index.html
+./ index.html
