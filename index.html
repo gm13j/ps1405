@@ -1,13 +1,14 @@
 <!doctype html>
-<html lang="fr">
-<!-- © Insomnia (insomnia.foo). All rights reserved. -->
+<html lang="fr" manifest="cache.appcache">
+<head>
+<!-- © THE GAMING MASTER (THE GAMING MASTER). All rights reserved. -->
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>insomnia Host — PS4 14.05</title>
+<title>the gaming master Host — PS4 14.05</title>
 <meta name="theme-color" content="#070714">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -349,11 +350,11 @@ body{
     <div class="brand" id="hdr">
       <div class="logo-wrap">
         <span class="logo-ring"></span>
-        <img class="logo-img" src="favicon.svg" alt="insomnia">
+        <img class="logo-img" src="favicon.svg" alt="THE GAMING MASTER">
       </div>
       <div class="brand-text">
-        <div class="brand-name">insomnia <span>Host</span></div>
-        <div class="brand-sub">PS4 Host &bull; 14.05 &bull; insomnia.foo</div>
+        <div class="brand-name">THE GAMING MASTER <span>Host</span></div>
+        <div class="brand-sub">PS4 Host &bull; 14.05 &bull; THE GAMING MASTER </div>
       </div>
       <div id="hdr-st" class="st">READY</div>
     </div>
@@ -2152,14 +2153,14 @@ document.getElementById("b").onclick=__go;
 
   var m = /PlayStation/.test(navigator.userAgent || "");
   setSt("READY", "");
-  addLine("INSOMNIA  insomnia.foo  //  PS4 14.05  //  GoldHEN v2.4b19.2", "dim");
-  addLine("INSOMNIA  app " + (m ? "PS4 browser" : navigator.userAgent || "browser") + "  //  attempt " + window.__kexAttempt, "dim");
-  addLine("INSOMNIA  press ROOT to run userland + kernel + GoldHEN", "dim");
+  addLine("THEGAMINGMASTER THE GAMING MASTER //  PS4 14.05  //  GoldHEN v2.4b19.2", "dim");
+  addLine("THEGAMINGMASTER app " + (m ? "PS4 browser" : navigator.userAgent || "browser") + "  //  attempt " + window.__kexAttempt, "dim");
+  addLine("THEGAMINGMASTER press ROOT to run userland + kernel + GoldHEN", "dim");
 
   if (btn) {
     btn.addEventListener("click", function () {
       setSt("RUN", "run");
-      addLine("INSOMNIA  ROOT pressed - wait, do not close or reload", "warn");
+      addLine("THEGAMINGMASTER ROOT pressed - wait, do not close or reload", "warn");
     });
   }
   window.addEventListener("error", function (e) {
